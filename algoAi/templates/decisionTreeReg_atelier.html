@@ -1,0 +1,55 @@
+{% include "includes/header.html" %}
+{% load static %}
+
+
+<div class="container my-5">
+
+    
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Atelier Pratique - Arbre de Décision (Régression)</h2>
+        <p class="lead text-muted">Prédire le prix du Gold Close avec un modèle d'apprentissage supervisé</p>
+    </div>
+
+    
+    <div class="row align-items-center mb-5">
+        <!-- Texte descriptif -->
+        <div class="col-md-6">
+            <div class="p-4 bg-light rounded shadow-sm">
+                <h4 class="text-center mb-3">Prédire le prix Gold Close</h4>
+                <p>L'objectif de cette démonstration est de vous montrer comment on entraîne un modèle pour prédire le prix de clôture de l'or.</p>
+
+                <h5 class="mt-4">À propos du modèle :</h5>
+                <p class="text-justify">
+                    Ce modèle de régression est basé sur un <strong>Decision Tree Regressor</strong>, un algorithme d'apprentissage supervisé qui prédit une valeur continue. 
+                    Il utilise les caractéristiques du marché financier, telles que les valeurs d'ouverture, de clôture, de plus haut et de plus bas pour le Nasdaq, le pétrole et l'or, 
+                    afin d'estimer le prix de clôture du Gold (Gold Close). Le modèle apprend à partir de données historiques et crée un arbre de décision qui divise les données 
+                    en sous-ensembles homogènes pour effectuer des prédictions précises. Cette approche permet de capturer les relations non linéaires entre les variables et 
+                    de générer des prédictions fiables pour de nouvelles données.
+                </p>
+
+                <div class="d-grid mt-4">
+                    <a class="btn btn-success btn-lg" href="{% url 'decisionTreeReg_tester' %}">Tester le modèle</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div class="col-md-6 text-center">
+            <img src="{% static 'images/gold.jpg' %}" class="img-fluid rounded shadow-sm" alt="Gold Image">
+        </div>
+    </div>
+
+    <!-- PDF Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card p-3 shadow-sm">
+                <h5 class="mb-3">Démonstration PDF :</h5>
+                <iframe src="{% static 'pdfs/demonstration_dt.pdf' %}" width="100%" height="600px" style="border:1px solid #ccc;" class="mb-2"></iframe>
+                <a href="{% static 'pdfs/demonstration_dt.pdf' %}" class="btn btn-primary">Télécharger le PDF</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% include "includes/footer.html" %}
