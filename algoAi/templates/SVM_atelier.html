@@ -1,0 +1,52 @@
+{% include "includes/header.html" %}
+{% load static %}
+
+
+<div class="container my-5">
+
+    
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Atelier Pratique - SVM - Support Vector Machine (Classification)</h2>
+        <p class="lead text-muted">Prédire le prix du Gold Close avec un modèle d'apprentissage supervisé</p>
+    </div>
+
+    
+    <div class="container mt-4">
+
+<h2 class="mb-4 text-center">Atelier pratique - SVM Classification</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Objectif :</h4>
+        <p>
+            Tester le modèle SVM sur des données de propriétés avec différentes caractéristiques.
+            Vous pouvez saisir les valeurs et le modèle prédira si la propriété est recommandée ou non.
+        </p>
+    </div>
+</div>
+
+<a class="btn btn-success col-12 mt-3" href="{% url 'svm_tester' %}">Tester le modèle SVM</a>
+
+</div>
+
+
+        <!-- Image -->
+        <div class="col-md-6 text-center">
+            <img src="{% static 'images/svm.jpg' %}" class="img-fluid rounded shadow-sm" alt="Gold Image">
+        </div>
+    </div>
+
+    <!-- PDF Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card p-3 shadow-sm">
+                <h5 class="mb-3">Démonstration PDF :</h5>
+                <iframe src="{% static 'pdfs/demonstration_dt.pdf' %}" width="100%" height="600px" style="border:1px solid #ccc;" class="mb-2"></iframe>
+                <a href="{% static 'pdfs/demonstration_dt.pdf' %}" class="btn btn-primary">Télécharger le PDF</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% include "includes/footer.html" %}

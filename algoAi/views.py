@@ -48,8 +48,7 @@ def decisionTreeReg_prediction(request):
             gold_open, gold_high, gold_low
         ]
 
-        if None in all_inputs or "" in all_inputs:
-            return HttpResponse("Erreur : Un champ est vide !")
+
 
         # Conversion en float
         try:
@@ -115,3 +114,49 @@ def decisionTreeReg_prediction(request):
         return render(request, 'decisionTreeReg_results.html', context)
 
     return render(request, 'decisionTreeReg_form.html')
+
+def svm_atelier(request):
+    return render(request, 'svm_atelier.html')
+
+
+
+# ----------------- SVM CLASSIFICATION -----------------
+def svm_classification_details(request):
+    return render(request, 'SVM_details.html')
+
+def svm_atelier(request):
+    return render(request, 'svm_atelier.html')
+
+def svm_tester(request):
+    return render(request, 'SVM_form.html')
+
+def svm_prediction(request):
+    if request.method == 'POST':
+        try:
+            lat = float(request.POST.get('lat'))
+            lng = float(request.POST.get('lng'))
+            person_capacity = float(request.POST.get('person_capacity'))
+            dist = float(request.POST.get('dist'))
+            bedrooms = float(request.POST.get('bedrooms'))
+            metro_dist = float(request.POST.get('metro_dist'))
+            guest_satisfaction_overall = float(request.POST.get('guest_satisfaction_overall'))
+            attr_index = float(request.POST.get('attr_index'))
+        except:
+            return HttpResponse("Erreur : Vérifiez les valeurs.")
+
+        # Chargement correct
+        model = joblib.load("svm_model.pkl")
+
+        # Bon ordre
+        features = [[
+            lat, lng, person_capacity, dist, bedrooms,
+            metro_dist, guest_satisfaction_overall, attr_index
+        ]]
+
+        prediction = int(model.predict(features)[0])
+
+        return render(request, 'SVM_results.html', {
+            "recommend_pred": prediction
+        })
+
+    return render(request, 'SVM_form.html')

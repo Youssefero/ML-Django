@@ -5,7 +5,7 @@
 
 <h2 class="mb-4 text-center">Caractéristiques du Marché</h2>
 
-<!-- Slider discret en haut (style film continu) -->
+
 <div class="slider-container" style="overflow: hidden; width: 100%; height: 300px; margin: 0 auto 20px auto; border-radius: 8px;">
     <div class="slider-track" style="
         display: flex;
@@ -32,7 +32,7 @@
         <form method="post" action="{% url 'decisionTreeReg_prediction' %}">
             {% csrf_token %}
 
-            <!-- Labels de colonnes avec couleurs et emojis -->
+            
             <div class="row mb-3 text-center fw-bold">
                 <div class="col" style="color:#4e79a7; font-size: 1.2rem;">
                     📈 Nasdaq
@@ -45,57 +45,70 @@
                 </div>
             </div>
 
-            <!-- Open -->
-            <div class="row mb-3">
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="nasdaq_open" placeholder="Nasdaq Open" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="oil_open" placeholder="Oil Open" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="gold_open" placeholder="Gold Open" required>
-                </div>
-            </div>
+<!-- Open -->
+<div class="row mb-3">
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="nasdaq_open" value="17200" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="oil_open" value="78.50" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="gold_open" value="2035.00" required>
+    </div>
+</div>
 
-            <!-- High -->
-            <div class="row mb-3">
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="nasdaq_high" placeholder="Nasdaq High" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="oil_high" placeholder="Oil High" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="gold_high" placeholder="Gold High" required>
-                </div>
-            </div>
+<!-- High -->
+<div class="row mb-3">
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="nasdaq_high" value="17300" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="oil_high" value="79.10" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="gold_high" value="2040.00" required>
+    </div>
+</div>
 
-            <!-- Low -->
-            <div class="row mb-3">
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="nasdaq_low" placeholder="Nasdaq Low" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="oil_low" placeholder="Oil Low" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="gold_low" placeholder="Gold Low" required>
-                </div>
-            </div>
+<!-- Low -->
+<div class="row mb-3">
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="nasdaq_low" value="17100" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="oil_low" value="77.90" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="gold_low" value="2028.00" required>
+    </div>
+</div>
 
-            <!-- Close -->
-            <div class="row mb-4">
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="nasdaq_close" placeholder="Nasdaq Close" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="oil_close" placeholder="Oil Close" required>
-                </div>
-                <div class="col">
-                    <input type="number" step="0.01" class="form-control" name="gold_close_display" placeholder="Gold Close (predicted)" disabled>
-                </div>
-            </div>
+<!-- Close -->
+<div class="row mb-4">
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="nasdaq_close" value="17280" required>
+    </div>
+    <div class="col">
+        <input type="number" step="0.01" class="form-control"
+               name="oil_close" value="78.60" required>
+    </div>
+    <div class="col">
+        <input type="number" class="form-control"
+               name="gold_close_display" placeholder="Gold Close (predicted)" disabled>
+    </div>
+</div>
+
            <button type="submit" class="btn" 
              style="background-color: rgb(62, 135, 54); color: rgb(248, 246, 246); font-size: 0.9rem; padding: 0.5rem 1rem; border: 1px solid black; border-radius: 4px; display: block; margin: 0 auto;">
               Predict Gold Close

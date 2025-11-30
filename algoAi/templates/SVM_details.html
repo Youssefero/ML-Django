@@ -1,0 +1,62 @@
+{% include "includes/header.html" %}
+{% load static %}
+
+<div class="container my-5">
+
+    <!-- Titre principal -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">SVM - Support Vector Machine (Classification)</h2>
+        <p class="lead text-muted">Apprenez comment notre modèle SVM classifie les données</p>
+    </div>
+
+    <div class="row mb-5">
+        <!-- Détails -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <div class="p-4 bg-light rounded shadow-sm h-100">
+                <h3 class="mb-3">Détails :</h3>
+                <p>
+                    Le <strong>SVM (Support Vector Machine)</strong> est un algorithme d'apprentissage supervisé pour la <strong>classification</strong>.
+                    Il trouve l'hyperplan optimal qui sépare les différentes classes dans l'espace des caractéristiques.
+                    SVM est efficace pour les problèmes avec des classes bien séparées et peut gérer des données linéaires et non linéaires 
+                    grâce aux kernels (linéaire, polynomial, RBF, etc.).
+                </p>
+            </div>
+        </div>
+
+        <!-- Caractéristiques -->
+        <div class="col-md-6">
+            <div class="p-4 bg-light rounded shadow-sm h-100">
+                <h3 class="mb-3">Caractéristiques :</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Précis pour les données de petite et moyenne taille</li>
+                    <li class="list-group-item">Supporte les données non linéaires via kernel trick</li>
+                    <li class="list-group-item">Peut être utilisé pour multi-class avec One-vs-One ou One-vs-Rest</li>
+                    <li class="list-group-item">Robuste face aux outliers si paramètre C bien choisi</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image illustrative -->
+    <div class="text-center mb-4">
+        <img src="{% static 'images/svm.jpg' %}" alt="SVM illustration" class="img-fluid rounded shadow-sm" style="max-height: 400px;">
+    </div>
+
+
+    <!-- Documentation PDF -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card p-3 shadow-sm">
+                <h4 class="mb-3">Documentation PDF :</h4>
+                <iframe src="{% static 'pdfs/SVM.pdf' %}" width="100%" height="600px" style="border:1px solid #ccc;" class="mb-3">
+                    Ce navigateur ne supporte pas PDFs. Veuillez le télécharger : 
+                    <a href="{% static 'pdfs/SVM.pdf' %}">Télécharger PDF</a>
+                </iframe>
+                <a href="{% static 'pdfs/SVM.pdf' %}" class="btn btn-primary">Télécharger le PDF</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% include "includes/footer.html" %}

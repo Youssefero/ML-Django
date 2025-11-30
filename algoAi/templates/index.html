@@ -2,31 +2,49 @@
 {% include "includes/header.html" %}
 
 <div class="container">
-    
-       
 
-           
- <!-- Carte 4: Arbre de Décision (regress)-->
-        <div class="col-5 mb-4">
-            <div class="card h-100">
-                <div class="card-header bg-light">
-                    <h5 class="card-title mb-0">Algorithme Arbre de Décision regression</h5>
-                </div>
-                <div class="card-body">
-                    <img src="{% static 'images/arbre_regr.jpg' %}" class="card-img-top mb-3" alt="Arbre de Décision">
-                    <div class="card-text">
-                        <p class="mb-0">
-                             L'arbre de décision prédit des valeurs continues en divisant les données en régions homogènes.
-                        </p>
-                    </div>
-                </div>
-                <div class="card-footer bg-white border-top-0">
-                    <a class="btn btn-info col-12 mt-2" href="{% url 'decision_tree_reg_details' %}">Plus détails</a>
-                    <a class="btn btn-success col-12 mt-2" href="{% url 'decision_tree_reg_atelier' %}">Exemple de Regression</a>
+    <!-- Carte 1: Arbre de Décision (regression) -->
+    <div class="col-5 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-light">
+                <h5 class="card-title mb-0">Algorithme Arbre de Décision - Regression</h5>
+            </div>
+            <div class="card-body">
+                <img src="{% static 'images/arbre_regr.jpg' %}" class="card-img-top mb-3" alt="Arbre de Décision">
+                <div class="card-text">
+                    <p class="mb-0">
+                        L'arbre de décision prédit des valeurs continues en divisant les données en régions homogènes.
+                    </p>
                 </div>
             </div>
+            <div class="card-footer bg-white border-top-0">
+                <a class="btn btn-info col-12 mt-2" href="{% url 'decision_tree_reg_details' %}">Plus détails</a>
+                <a class="btn btn-success col-12 mt-2" href="{% url 'decision_tree_reg_atelier' %}">Exemple de Regression</a>
+            </div>
         </div>
-</div> 
+    </div>
 
+    <!-- Carte 2: SVM Classification -->
+    <div class="col-5 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-light">
+                <h5 class="card-title mb-0">Algorithme SVM - Classification</h5>
+            </div>
+            <div class="card-body">
+                <img src="{% static 'images/svm.jpg' %}" class="card-img-top mb-3" alt="SVM Classification">
+                <div class="card-text">
+                    <p class="mb-0">
+                        Le SVM prédit la classe de chaque exemple en séparant les données avec un hyperplan optimal.
+                    </p>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+                <a class="btn btn-info col-12 mt-2" href="{% url 'svm_details' %}">Plus détails</a>
+                <a class="btn btn-success col-12 mt-2" href="{% url 'svm_atelier' %}">Exemple de Classification</a>
+            </div>
+        </div>
+    </div>
+
+</div>
 
 {% include "includes/footer.html" %}
